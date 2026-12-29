@@ -43,12 +43,12 @@ final class IndexController extends Controller
         $this->middleware(static function ($request, $next) {
             app('view')->share('mainTitleIcon', 'bi-shuffle');
             app('view')->share('title', (string) trans('firefly.header_exchange_rates'));
+            if (AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data === false) {
+                throw new NotFoundHttpException;
+            }
 
             return $next($request);
         });
-        if (false === AppConfiguration::get('enable_exchange_rates', config('cer.enabled'))->data) {
-            throw new NotFoundHttpException();
-        }
     }
 
     public function index(): View
